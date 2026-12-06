@@ -47,6 +47,7 @@ class MainActivity : AppCompatActivity() {
 
     private fun render(){
         if(!AppPrefs.loggedIn(this)){loginScreen();return}
+        SmsStore(this).repairMultipartFragments()
         val root=LinearLayout(this).apply{orientation=1;setBackgroundColor(bg)}
         val scroll=ScrollView(this)
         content=LinearLayout(this).apply{orientation=1;setPadding(d(20),d(18),d(20),d(22))}
@@ -63,6 +64,8 @@ class MainActivity : AppCompatActivity() {
             nav.addView(item,LinearLayout.LayoutParams(0,-1,1f))
         }
         when(tab){"all"->allMessages();"account"->account();else->home()}
+        content.alpha=0f;content.translationY=d(9).toFloat()
+        content.animate().alpha(1f).translationY(0f).setDuration(280).start()
     }
 
     private fun loginScreen(){
@@ -159,6 +162,8 @@ class MainActivity : AppCompatActivity() {
             val date=r["received_at"]?.toLongOrNull()?.let{SimpleDateFormat("dd MMM yyyy, hh:mm a",Locale.getDefault()).format(Date(it))}?: "Date unavailable"
             c.addView(text(date,11,muted,false))
             content.addView(c,LinearLayout.LayoutParams(-1,-2).apply{bottomMargin=d(12)})
+            c.alpha=0f;c.translationY=d(12).toFloat()
+            c.animate().alpha(1f).translationY(0f).setStartDelay((content.childCount*35L).coerceAtMost(180L)).setDuration(260).start()
         }
     }
 
