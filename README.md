@@ -9,7 +9,7 @@ Java Android application for locally detecting payment-related SMS alerts and op
 - Payment SMS parsing for amount and TrxID patterns.
 - Local SQLite queue with deduplication; messages remain queued while offline.
 - Optional cloud sync is OFF until the user explicitly enables the consent checkbox.
-- Only parsed amount, transaction ID, received timestamp, account email, device key and Android ID are sent by the current worker. The raw SMS body and sender number remain local.
+- Only parsed amount, transaction ID, received timestamp, account email, device key and Android ID are sent by the current worker. The raw SMS body is parsed in memory and not retained in the database; sender address remains local.
 - WorkManager network constraint and exponential retry.
 - Boot/package-replaced receiver re-enqueues opted-in work.
 - GitHub Actions debug APK artifact.
