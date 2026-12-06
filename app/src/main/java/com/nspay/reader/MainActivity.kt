@@ -181,7 +181,7 @@ class MainActivity : AppCompatActivity() {
     private fun card()=LinearLayout(this).apply{orientation=1;setPadding(d(17),d(17),d(17),d(17));background=shape(Color.WHITE,22,0xffe9eef7.toInt());elevation=d(2).toFloat()}
     private fun text(s:String,size:Int,color:Int,bold:Boolean)=TextView(this).apply{text=s;textSize=size.toFloat();setTextColor(color);if(bold)setTypeface(typeface,Typeface.BOLD)}
     private fun button(s:String)=Button(this).apply{text=s;textSize=14f;isAllCaps=false;setTextColor(Color.WHITE);setTypeface(typeface,Typeface.BOLD);background=shape(blue,15)}
-    private fun field(h:String,type:Int)=EditText(this).apply{hint=h;textSize=15f;singleLine=true;inputType=type;setPadding(d(14),0,d(14),0);background=shape(0xfff6f8fc.toInt(),14)}
+    private fun field(h:String,type:Int)=EditText(this).apply{hint=h;textSize=15f;setSingleLine(true);inputType=type;setPadding(d(14),0,d(14),0);background=shape(0xfff6f8fc.toInt(),14)}
     private fun shape(color:Int,r:Int,stroke:Int?=null)=GradientDrawable().apply{setColor(color);cornerRadius=d(r).toFloat();if(stroke!=null)setStroke(d(1),stroke)}
     private fun empty(t:String,s:String){val c=card().apply{gravity=Gravity.CENTER};c.addView(text("▤",30,blue,true).apply{gravity=Gravity.CENTER});c.addView(text(t,17,navy,true).apply{gravity=Gravity.CENTER;setPadding(0,d(8),0,d(4))});c.addView(text(s,12,muted,false).apply{gravity=Gravity.CENTER});content.addView(c)}
     private fun toast(s:String){val v=TextView(this).apply{text=s;textSize=13f;setTextColor(Color.WHITE);setPadding(d(18),d(12),d(18),d(12));background=shape(0xff202b42.toInt(),24)};Toast(this).apply{duration=Toast.LENGTH_SHORT;view=v}.show()}
