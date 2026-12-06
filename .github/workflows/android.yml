@@ -1,4 +1,4 @@
-name: NS PAY Android Build
+name: NS PAY Kotlin Build
 on:
   push:
     branches: [main]
@@ -18,15 +18,12 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
-      - name: Accept Android SDK licenses
-        run: yes | sdkmanager --licenses >/dev/null 2>&1 || true
-      - name: Install compile SDK
+      - name: Install SDK
         run: sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
-      - name: Build debug APK
-        run: gradle assembleDebug --no-daemon
-      - name: Upload APK
-        uses: actions/upload-artifact@v4
+      - name: Build Kotlin APK
+        run: gradle clean assembleDebug --stacktrace --no-daemon
+      - uses: actions/upload-artifact@v4
         with:
-          name: NS-PAY-debug-apk
+          name: NS-PAY-Kotlin-debug-apk
           path: app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
