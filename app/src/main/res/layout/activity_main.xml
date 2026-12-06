@@ -1,32 +1,186 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@color/background" android:fillViewport="true">
- <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp">
-  <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal" android:paddingTop="12dp" android:paddingBottom="22dp">
-   <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
-    <TextView android:text="NS PAY" android:textColor="@color/navy" android:textSize="28sp" android:textStyle="bold" android:letterSpacing="0.04"/>
-    <TextView android:text="Smart payment SMS reader" android:textColor="@color/muted" android:textSize="13sp"/>
-   </LinearLayout>
-   <TextView android:id="@+id/statusPill" android:background="@drawable/bg_card" android:paddingHorizontal="14dp" android:paddingVertical="9dp" android:text="● Offline queue" android:textColor="@color/success" android:textSize="12sp"/>
-  </LinearLayout>
-  <LinearLayout android:id="@+id/loginPanel" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:background="@drawable/bg_card" android:padding="20dp">
-   <TextView android:text="Welcome back" android:textColor="@color/navy" android:textSize="22sp" android:textStyle="bold"/>
-   <TextView android:text="Connect your NS PAY account to sync payment alerts." android:textColor="@color/muted" android:textSize="13sp" android:layout_marginTop="6dp"/>
-   <EditText android:id="@+id/emailInput" android:layout_width="match_parent" android:layout_height="54dp" android:layout_marginTop="20dp" android:hint="Account email" android:inputType="textEmailAddress" android:padding="14dp" android:background="@drawable/bg_card"/>
-   <EditText android:id="@+id/keyInput" android:layout_width="match_parent" android:layout_height="54dp" android:layout_marginTop="12dp" android:hint="Device key" android:inputType="textPassword" android:padding="14dp" android:background="@drawable/bg_card"/>
-   <Button android:id="@+id/loginButton" android:layout_width="match_parent" android:layout_height="54dp" android:layout_marginTop="18dp" android:text="Connect account" android:textAllCaps="false" android:textColor="#FFFFFF" android:textStyle="bold" android:background="@drawable/bg_primary_button"/>
-  </LinearLayout>
-  <LinearLayout android:id="@+id/dashboardPanel" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
-   <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:background="@drawable/bg_card" android:padding="20dp">
-    <TextView android:text="Your reader is ready" android:textColor="@color/navy" android:textSize="20sp" android:textStyle="bold"/>
-    <TextView android:id="@+id/accountLabel" android:text="Connected account" android:textColor="@color/muted" android:textSize="13sp" android:layout_marginTop="5dp"/>
-    <TextView android:id="@+id/pendingLabel" android:text="0 messages waiting to sync" android:textColor="@color/blue" android:textSize="14sp" android:textStyle="bold" android:layout_marginTop="18dp"/>
-    <CheckBox android:id="@+id/syncConsent" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="I agree to sync payment amount and TrxID to my NS PAY account" android:textColor="@color/navy" android:layout_marginTop="14dp"/>
-    <Button android:id="@+id/syncButton" android:layout_width="match_parent" android:layout_height="50dp" android:text="Sync now" android:textAllCaps="false" android:layout_marginTop="12dp"/>
-   </LinearLayout>
-   <TextView android:text="Recent payment alerts" android:textColor="@color/navy" android:textSize="18sp" android:textStyle="bold" android:layout_marginTop="24dp" android:layout_marginBottom="10dp"/>
-   <LinearLayout android:id="@+id/smsList" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"/>
-   <Button android:id="@+id/logoutButton" android:layout_width="match_parent" android:layout_height="50dp" android:text="Disconnect account" android:textAllCaps="false" android:layout_marginTop="16dp"/>
-  </LinearLayout>
-  <TextView android:text="Your SMS stays on this device until you enable syncing. Android may limit background activity depending on battery and device settings." android:textColor="@color/muted" android:textSize="11sp" android:gravity="center" android:layout_marginTop="24dp" android:padding="8dp"/>
- </LinearLayout>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background"
+    android:fillViewport="true">
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingTop="12dp"
+            android:paddingBottom="22dp">
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="NS PAY"
+                    android:textColor="@color/navy"
+                    android:textSize="28sp"
+                    android:textStyle="bold"
+                    android:letterSpacing="0.04"/>
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Smart payment SMS reader"
+                    android:textColor="@color/muted"
+                    android:textSize="13sp"/>
+            </LinearLayout>
+            <TextView
+                android:id="@+id/statusPill"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_card"
+                android:paddingHorizontal="14dp"
+                android:paddingVertical="9dp"
+                android:text="Offline queue"
+                android:textColor="@color/success"
+                android:textSize="12sp"/>
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/loginPanel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/bg_card"
+            android:padding="20dp">
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Welcome back"
+                android:textColor="@color/navy"
+                android:textSize="22sp"
+                android:textStyle="bold"/>
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Connect your NS PAY account to sync payment alerts."
+                android:textColor="@color/muted"
+                android:textSize="13sp"
+                android:layout_marginTop="6dp"/>
+            <EditText
+                android:id="@+id/emailInput"
+                android:layout_width="match_parent"
+                android:layout_height="54dp"
+                android:layout_marginTop="20dp"
+                android:hint="Account email"
+                android:inputType="textEmailAddress"
+                android:padding="14dp"
+                android:background="@drawable/bg_card"/>
+            <EditText
+                android:id="@+id/keyInput"
+                android:layout_width="match_parent"
+                android:layout_height="54dp"
+                android:layout_marginTop="12dp"
+                android:hint="Device key"
+                android:inputType="textPassword"
+                android:padding="14dp"
+                android:background="@drawable/bg_card"/>
+            <Button
+                android:id="@+id/loginButton"
+                android:layout_width="match_parent"
+                android:layout_height="54dp"
+                android:layout_marginTop="18dp"
+                android:text="Connect account"
+                android:textAllCaps="false"
+                android:textColor="#FFFFFF"
+                android:textStyle="bold"
+                android:background="@drawable/bg_primary_button"/>
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/dashboardPanel"
+            android:visibility="gone"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="@drawable/bg_card"
+                android:padding="20dp">
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Your reader is ready"
+                    android:textColor="@color/navy"
+                    android:textSize="20sp"
+                    android:textStyle="bold"/>
+                <TextView
+                    android:id="@+id/accountLabel"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Connected account"
+                    android:textColor="@color/muted"
+                    android:textSize="13sp"
+                    android:layout_marginTop="5dp"/>
+                <TextView
+                    android:id="@+id/pendingLabel"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="0 messages waiting to sync"
+                    android:textColor="@color/blue"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    android:layout_marginTop="18dp"/>
+                <CheckBox
+                    android:id="@+id/syncConsent"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="I agree to sync payment amount and TrxID to my NS PAY account"
+                    android:textColor="@color/navy"
+                    android:layout_marginTop="14dp"/>
+                <Button
+                    android:id="@+id/syncButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="50dp"
+                    android:text="Sync now"
+                    android:textAllCaps="false"
+                    android:layout_marginTop="12dp"/>
+            </LinearLayout>
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Recent payment alerts"
+                android:textColor="@color/navy"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:layout_marginTop="24dp"
+                android:layout_marginBottom="10dp"/>
+            <LinearLayout
+                android:id="@+id/smsList"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"/>
+            <Button
+                android:id="@+id/logoutButton"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:text="Disconnect account"
+                android:textAllCaps="false"
+                android:layout_marginTop="16dp"/>
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Your SMS stays on this device until you enable syncing. Android may limit background activity depending on battery and device settings."
+            android:textColor="@color/muted"
+            android:textSize="11sp"
+            android:gravity="center"
+            android:layout_marginTop="24dp"
+            android:padding="8dp"/>
+    </LinearLayout>
 </ScrollView>
