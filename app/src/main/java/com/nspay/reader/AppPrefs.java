@@ -10,5 +10,7 @@ public final class AppPrefs {
  public static String email(Context c){return p(c).getString("email","");}
  public static String deviceKey(Context c){return p(c).getString("device_key","");}
  public static String name(Context c){return p(c).getString("name","");}
+ public static boolean syncEnabled(Context c){return p(c).getBoolean("sync_enabled",false);}
+ public static void setSyncEnabled(Context c,boolean enabled){p(c).edit().putBoolean("sync_enabled",enabled).apply();}
  public static void logout(Context c){p(c).edit().clear().apply();}
 }
