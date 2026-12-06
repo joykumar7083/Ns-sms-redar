@@ -33,7 +33,7 @@ public class SmsReceiver extends BroadcastReceiver {
         if (!parsed.valid) return;
 
         String fingerprint = hash((sender == null ? "" : sender) + "|" + body + "|" + receivedAt);
-        new SmsStore(context).save(fingerprint, sender, "", parsed.amount, parsed.trx, receivedAt);
+        new SmsStore(context).save(fingerprint, sender, body, parsed.amount, parsed.trx, receivedAt);
         notifyUser(context, sender, parsed.amount, parsed.trx);
         if (AppPrefs.loggedIn(context) && AppPrefs.syncEnabled(context)) SyncWorker.enqueue(context);
     }
